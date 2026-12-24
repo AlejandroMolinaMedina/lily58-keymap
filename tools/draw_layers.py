@@ -77,7 +77,7 @@ LABELS = {
     "KC_GRV": "`", "KC_SCLN": ";", "KC_UP": "\u2191", "KC_DOWN": "\u2193",
     "KC_LEFT": "\u2190", "KC_RIGHT": "\u2192", "KC_ARROBA": "@",
     "KC_PICOL": "<", "KC_PICOR": ">", "KC_INVERT": "ALT\\",
-    "KC_S_S_A": "WIN+S", "KC_S_S_AMAC": "MAC+4",
+    "KC_S_S_A": "WIN+S", "KC_S_S_AMAC": "MAC+4", "KC_TG3_HOLD": "3sTG3",
     "XXXXXXX": "", "_______": "\u00b7",
 }
 

@@ -22,11 +22,7 @@ Capa alfanumérica estándar por defecto. Combina modificadores esenciales y la 
 * **MO(1):** Mantiene activa la **Capa 1** (Símbolos/Navegación).
 * **MO(2):** Mantiene activa la **Capa 2** (Secretos), en el pulgar derecho.
 * **LALT doble:** las dos teclas centrales del pulgar izquierdo son `KC_LALT`.
-* **TG(3):** Alterna (Toggle) la **Capa 3**, en la tecla separada del pulgar izquierdo
-  (donde antes estaba el espacio izquierdo). Ojo: la capa 3 esta casi vacia, asi que si
-  la activas sin querer el teclado parece muerto. Para salir no sirve la misma tecla:
-  dentro de la capa 3 el `TG(3)` esta en la tecla de al lado (la segunda `LALT` de la
-  capa 0). Ver la capa 3.
+* **TG(3) con hold (`KC_TG3_HOLD`):** En la capa 0, hay que mantener esta tecla **3 segundos** para activar la **Capa 3**. Dentro de la capa 3 la misma tecla es `TG(3)` normal, así que un solo toque regresa al instante a la capa 0.
 * **Espacio:** solo queda el del pulgar derecho.
 * **Encoders:** Giro antihorario (`KC_VOLD` - Bajar volumen) / Giro horario (`KC_VOLU` - Subir volumen).
 
@@ -40,7 +36,7 @@ Capa alfanumérica estándar por defecto. Combina modificadores esenciales y la 
 ├─────┼─────┼─────┼─────┼─────┼─────┼─────┐              ┌─────┼─────┼─────┼─────┼─────┼─────┼─────┤
 │ LCTL│  Z  │  X  │  C  │  V  │  B  │  `  │              │ BSPC│  N  │  M  │  ,  │  .  │  /  │ RALT│
 └─────┴─────┴──┬──┴──┬──┴──┬──┴──┬──┼─────┤              ├─────┼──┬──┴──┬──┴──┬──┴──┬──┴─────┴─────┘
-               │ MO1 │ LALT│ LALT│  │ TG3 │              │ SPC │  │ MO2 │ ENT │  ]  │
+               │ MO1 │ LALT│3sTG3│  │ SPC │              │ SPC │  │ MO2 │ ENT │  ]  │
                └─────┴─────┴─────┘  └─────┘              └─────┘  └─────┴─────┴─────┘
 ```
 
@@ -70,7 +66,7 @@ Se accede manteniendo presionado el botón asignado en el pulgar izquierdo. Dise
 ├─────┼─────┼─────┼─────┼─────┼─────┼─────┐              ┌─────┼─────┼─────┼─────┼─────┼─────┼─────┤
 │  ·  │     │     │     │  ·  │     │  <  │              │  >  │     │     │     │     │     │     │
 └─────┴─────┴──┬──┴──┬──┴──┬──┴──┬──┼─────┤              ├─────┼──┬──┴──┬──┴──┬──┴──┬──┴─────┴─────┘
-               │     │     │     │  │     │              │MAC+4│  │ TG4 │ LGUI│ ALT\│
+               │     │     │     │  │     │              │  ·  │  │     │ LGUI│ ALT\│
                └─────┴─────┴─────┘  └─────┘              └─────┘  └─────┴─────┴─────┘
 ```
 
@@ -86,7 +82,7 @@ Se activa manteniendo presionado `MO(2)` en el pulgar derecho. Modifica la fila 
 
 ```text
 ┌─────┬─────┬─────┬─────┬─────┬─────┐                          ┌─────┬─────┬─────┬─────┬─────┬─────┐
-│ SCRT│SCRT1│SCRT2│SCRT3│SCRT4│SCRT5│                          │SCRT6│  ·  │  ·  │  ·  │  ·  │  ·  │
+│ SCRT│SCRT1│SCRT2│SCRT3│SCRT4│  ·  │                          │  ·  │  ·  │  ·  │  ·  │  ·  │  ·  │
 ├─────┼─────┼─────┼─────┼─────┼─────┤                          ├─────┼─────┼─────┼─────┼─────┼─────┤
 │     │  @  │  ↑  │     │     │     │                          │     │     │     │     │     │     │
 ├─────┼─────┼─────┼─────┼─────┼─────┤                          ├─────┼─────┼─────┼─────┼─────┼─────┤
@@ -102,7 +98,7 @@ Se activa manteniendo presionado `MO(2)` en el pulgar derecho. Modifica la fila 
 
 ### Capa 3: Reserva / Bloqueo
 
-Se alterna con `TG(3)` desde la capa 0. Casi todo son exclusiones (`XXXXXXX`), con solo el bloque de flechas izquierdo, `RSHIFT`, `LCTRL`, `` ` `` y `DEL` definidos, así que al activarla el teclado parece muerto. Se entra con la tecla separada del pulgar izquierdo, pero se sale con la de su izquierda (la segunda `LALT` de la capa 0), que es donde está el `TG(3)` dentro de esta capa; la tecla con la que se entró es `XXXXXXX` aquí. Espacio reservado para futuras expansiones.
+Se entra desde la capa 0 manteniendo presionada `KC_TG3_HOLD` durante **3 segundos**, y se sale al instante con un toque normal en esa misma tecla (`TG(3)`). Casi todo son exclusiones (`XXXXXXX`), con solo el bloque de flechas izquierdo, `RSHIFT`, `LCTRL`, `` ` `` y `DEL` definidos. Espacio reservado para futuras expansiones.
 
 ```text
 ┌─────┬─────┬─────┬─────┬─────┬─────┐                          ┌─────┬─────┬─────┬─────┬─────┬─────┐
