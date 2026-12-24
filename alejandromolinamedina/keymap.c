@@ -23,9 +23,16 @@ enum custom_keycodes {
     KC_SCRT3,
     KC_SCRT4,
     KC_SCRT5,
-    KC_SCRT6
+    KC_SCRT6,
+    KC_TG3_HOLD
     
 };
+
+#define TG3_HOLD_MS 3000
+
+static bool     tg3_hold_active = false;
+static bool     tg3_hold_fired  = false;
+static uint32_t tg3_hold_timer  = 0;
 
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
@@ -85,9 +92,25 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 SEND_STRING(SS_DOWN(X_RALT) SS_TAP(X_Q) SS_UP(X_RALT));
                 SEND_STRING(SECRET4_DOMAIN);
             }
-            return false; 
+            return false;
+        case KC_TG3_HOLD:
+            if (record->event.pressed) {
+                tg3_hold_active = true;
+                tg3_hold_fired  = false;
+                tg3_hold_timer  = timer_read32();
+            } else {
+                tg3_hold_active = false;
+            }
+            return false;
     }
     return true;
+}
+
+void matrix_scan_user(void) {
+    if (tg3_hold_active && !tg3_hold_fired && timer_elapsed32(tg3_hold_timer) >= TG3_HOLD_MS) {
+        tg3_hold_fired = true;
+        layer_invert(3);
+    }
 }
 
 
@@ -100,7 +123,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   KC_TAB,   KC_Q,   KC_W,    KC_E,    KC_R,    KC_T,                            KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC,
   KC_LSFT,  KC_A,   KC_S,    KC_D,    KC_F,    KC_G,                            KC_H,    KC_J,    KC_K,    KC_L,    KC_QUOT, KC_BSLS,
   KC_LCTL,  KC_Z,   KC_X,    KC_C,    KC_V,    KC_B, KC_GRV,          KC_BSPC,  KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH,  KC_RALT,
-                                MO(1), KC_LALT, TG(3), KC_SPC,        KC_SPC, MO(2), KC_ENT, KC_RBRC
+                                MO(1), KC_LALT, KC_TG3_HOLD, KC_SPC,  KC_SPC, MO(2), KC_ENT, KC_RBRC
 ),
 
 [1] = LAYOUT(
